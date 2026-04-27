@@ -11,688 +11,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
-    <style>
-        :root {
-            /* Backgrounds */
-            --bg-void: #040406;
-            --bg-deep: #080810;
-            --bg-surface: #0e0e18;
-            --bg-elevated: #141422;
-
-            /* Signal Colors */
-            --signal-red: #FF1A1A;
-            --signal-red-glow: rgba(255,26,26,0.3);
-            --signal-amber: #FF8C00;
-            --signal-amber-glow: rgba(255,140,0,0.25);
-            --signal-amber-soft: #FFA500;
-            --signal-green: #00FF88;
-            --signal-green-glow: rgba(0,255,136,0.2);
-
-            /* Text */
-            --text-primary: #F0EEE8;
-            --text-secondary: #A09C8E;
-            --text-tertiary: #5C584E;
-            --text-accent: #FF8C00;
-
-            /* Borders and lines */
-            --border-dim: rgba(255,140,0,0.08);
-            --border-glow: rgba(255,140,0,0.25);
-            --border-bright: rgba(255,140,0,0.6);
-
-            /* Glass surfaces */
-            --glass-bg: rgba(255,255,255,0.03);
-            --glass-bg-hover: rgba(255,255,255,0.06);
-            --glass-border: rgba(255,255,255,0.06);
-            
-            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* --- Global Reset & Base --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            outline: none;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            background-color: var(--bg-void);
-            overflow-x: hidden;
-        }
-
-        body {
-            font-family: 'Crimson Pro', serif;
-            color: var(--text-primary);
-            background-color: var(--bg-void);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-            cursor: crosshair;
-        }
-
-        /* Grain Overlay */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.25;
-            mix-blend-mode: overlay;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 3px; }
-        ::-webkit-scrollbar-track { background: var(--bg-void); }
-        ::-webkit-scrollbar-thumb { background: var(--signal-amber); border-radius: 2px; }
-
-        /* Typography */
-        h1, h2, h3, h4, .nav-link, .tag {
-            font-family: 'Rajdhani', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-weight: 700;
-        }
-
-        .mono {
-            font-family: 'Share Tech Mono', monospace;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-
-        /* Ambient Glows */
-        .ambient-glow {
-            position: fixed;
-            width: 60vw;
-            height: 60vw;
-            border-radius: 50%;
-            filter: blur(150px);
-            z-index: -1;
-            pointer-events: none;
-            opacity: 0.08;
-        }
-
-        .glow-amber {
-            background: var(--signal-amber);
-            top: -20vh;
-            left: -20vw;
-        }
-
-        .glow-red {
-            background: var(--signal-red);
-            bottom: -20vh;
-            right: -20vw;
-        }
-
-        /* --- Navigation --- */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 20px 0;
-            transition: var(--transition-smooth);
-            border-bottom: 1px solid var(--border-dim);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-        }
-
-        nav.scrolled {
-            background: rgba(4, 4, 6, 0.9);
-            padding: 15px 0;
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo-box {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .logo-text {
-            color: var(--signal-amber);
-            font-size: 24px;
-            line-height: 1;
-        }
-
-        .logo-sub {
-            font-size: 10px;
-            color: var(--text-secondary);
-            margin-top: 4px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-primary);
-            font-size: 13px;
-            font-weight: 500;
-            position: relative;
-            transition: var(--transition-smooth);
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--signal-amber);
-            transition: var(--transition-smooth);
-        }
-
-        .nav-link:hover {
-            color: var(--signal-amber);
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        /* --- Hero Section --- */
-        #hero {
-            height: 100vh;
-            position: relative;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            background-color: var(--bg-void);
-        }
-
-        #hero-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            opacity: 0.9;
-        }
-
-        /* Scan Line Effect */
-        #hero::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: repeating-linear-gradient(
-                0deg,
-                rgba(255, 255, 255, 0.03),
-                rgba(255, 255, 255, 0.03) 1px,
-                transparent 1px,
-                transparent 2px
-            );
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-        }
-
-        .hero-panel {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border);
-            padding: 60px;
-            max-width: 650px;
-            border-radius: 4px;
-        }
-
-        .hero-tag {
-            color: var(--signal-amber);
-            font-size: 12px;
-            margin-bottom: 24px;
-            display: block;
-        }
-
-        .hero-title {
-            font-size: 72px;
-            line-height: 0.95;
-            margin-bottom: 30px;
-            color: var(--text-primary);
-        }
-
-        .hero-subtitle {
-            font-size: 22px;
-            font-style: italic;
-            color: var(--text-secondary);
-            margin-bottom: 24px;
-            max-width: 500px;
-        }
-
-        .hero-body {
-            font-size: 16px;
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-            max-width: 500px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-        }
-
-        .btn {
-            font-family: 'Rajdhani', sans-serif;
-            font-weight: 600;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            padding: 16px 32px;
-            border-radius: 2px;
-            text-decoration: none;
-            transition: var(--transition-smooth);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: var(--signal-amber);
-            color: #000;
-            border: none;
-        }
-
-        .btn-primary:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 30px var(--signal-amber-glow);
-        }
-
-        .btn-outline {
-            border: 1px solid var(--border-bright);
-            color: var(--text-primary);
-        }
-
-        .btn-outline:hover {
-            background: var(--glass-bg-hover);
-        }
-
-        /* Signal Status Decoration */
-        .hero-status-box {
-            position: absolute;
-            right: 80px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 10;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 20px;
-            backdrop-filter: blur(10px);
-            border-radius: 4px;
-        }
-
-        .status-label {
-            font-size: 10px;
-            color: var(--text-secondary);
-            margin-bottom: 15px;
-            text-align: center;
-        }
-
-        .signal-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .signal-circle {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            transition: var(--transition-smooth);
-        }
-
-        .signal-circle.red.active { background: var(--signal-red); box-shadow: 0 0 15px var(--signal-red); }
-        .signal-circle.amber.active { background: var(--signal-amber); box-shadow: 0 0 15px var(--signal-amber); }
-        .signal-circle.green.active { background: var(--signal-green); box-shadow: 0 0 15px var(--signal-green); }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            z-index: 10;
-        }
-
-        .scroll-line {
-            width: 1px;
-            height: 40px;
-            background: linear-gradient(to bottom, var(--signal-amber), transparent);
-            animation: pulse-scroll 2s infinite;
-        }
-
-        .scroll-text {
-            font-size: 10px;
-            color: var(--signal-amber);
-            letter-spacing: 0.2em;
-        }
-
-        @keyframes pulse-scroll {
-            0% { opacity: 0.2; transform: translateY(0); }
-            50% { opacity: 1; transform: translateY(5px); }
-            100% { opacity: 0.2; transform: translateY(0); }
-        }
-
-        /* --- Section Styling --- */
-        section {
-            padding: 120px 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section-tag {
-            color: var(--signal-amber);
-            font-size: 14px;
-            margin-bottom: 16px;
-            display: block;
-        }
-
-        .section-title {
-            font-size: 56px;
-            line-height: 1.1;
-            margin-bottom: 40px;
-            max-width: 900px;
-        }
-
-        .glass-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 40px;
-            border-radius: 4px;
-            transition: var(--transition-smooth);
-            height: 100%;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--border-bright);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        /* --- Section 1: The Problem --- */
-        #problem {
-            background: var(--bg-deep);
-            clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
-        }
-
-        .problem-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .danger-svg {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            background: rgba(0,0,0,0.3);
-            border: 1px solid var(--border-dim);
-        }
-
-        .stats-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 60px;
-        }
-
-        .stat-card {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 48px;
-            color: var(--signal-amber);
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .narrative-text {
-            font-size: 20px;
-            line-height: 1.8;
-            color: var(--text-primary);
-            margin: 60px 0;
-            padding: 40px;
-            border-left: 2px solid var(--signal-red);
-            background: linear-gradient(to right, rgba(255,26,26,0.05), transparent);
-        }
-
-        .failure-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
-
-        /* --- Section 2: Origin --- */
-        .watermark {
-            position: absolute;
-            font-size: 25vw;
-            font-weight: 900;
-            color: var(--signal-amber);
-            opacity: 0.04;
-            line-height: 1;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        #origin .watermark { left: -5%; top: 50%; transform: translateY(-50%); }
-        #evolution .watermark { right: -5%; top: 50%; transform: translateY(-50%); }
-
-        .timeline-content {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: flex-start;
-        }
-
-        /* --- Section 4: Advanced System --- */
-        .badge-row {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            background: var(--glass-bg);
-            border: 1px solid var(--border-glow);
-            padding: 8px 20px;
-            border-radius: 100px;
-            font-size: 12px;
-            color: var(--signal-amber);
-        }
-
-        .mode-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .mode-card {
-            border-left: 4px solid transparent;
-        }
-
-        .mode-card.active {
-            border-color: var(--signal-amber);
-            background: var(--glass-bg-hover);
-        }
-
-        .mode-indicator {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 8px;
-        }
-
-        /* --- Section 5: Architecture --- */
-        #architecture {
-            background: radial-gradient(circle at center, rgba(0,255,136,0.03) 0%, transparent 70%);
-        }
-
-        .arch-grid {
-            display: grid;
-            grid-template-columns: 1fr 0.8fr;
-            gap: 60px;
-        }
-
-        .arch-diagram {
-            width: 100%;
-            background: rgba(0,0,0,0.4);
-            border: 1px solid var(--border-dim);
-            padding: 40px;
-            border-radius: 8px;
-        }
-
-        .controller-card {
-            cursor: pointer;
-            margin-bottom: 20px;
-        }
-
-        /* --- Section 12: Dashboard --- */
-        .terminal-box {
-            background: #0a0a14;
-            border: 1px solid #1a1a2e;
-            border-radius: 8px;
-            padding: 30px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
-            font-size: 14px;
-            color: var(--signal-green);
-        }
-
-        .terminal-header {
-            border-bottom: 1px solid #1a1a2e;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .terminal-line {
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: flex-start;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            display: inline-block;
-            margin-right: 15px;
-            animation: blink 1s infinite;
-        }
-
-        .dot-green { background: var(--signal-green); }
-        .dot-amber { background: var(--signal-amber); }
-        .dot-red { background: var(--signal-red); }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        /* --- Team Cards --- */
-        .team-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .profile-card {
-            border-top: 4px solid var(--signal-amber);
-        }
-
-        /* --- Use Cases --- */
-        .usecase-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-        }
-
-        .usecase-card {
-            background: var(--bg-surface);
-            overflow: hidden;
-            border-radius: 4px;
-            border: 1px solid var(--border-dim);
-        }
-
-        .usecase-img {
-            width: 100%;
-            height: 200px;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .usecase-content {
-            padding: 25px;
-        }
-
-        /* --- Animations --- */
-        .fade-up { opacity: 0; transform: translateY(40px); transition: var(--transition-smooth); }
-        .fade-left { opacity: 0; transform: translateX(-40px); transition: var(--transition-smooth); }
-        .fade-right { opacity: 0; transform: translateX(40px); transition: var(--transition-smooth); }
-        .scale-in { opacity: 0; transform: scale(0.95); transition: var(--transition-smooth); }
-
-        .reveal { opacity: 1; transform: none; }
-
-        /* --- Mobile Responsive --- */
-        @media (max-width: 1024px) {
-            .hero-title { font-size: 56px; }
-            .section-title { font-size: 40px; }
-            .problem-grid, .timeline-content, .arch-grid, .team-grid, .usecase-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 480px) {
-            .hero-title { font-size: 40px; }
-            .hero-panel { padding: 30px; }
-            .stats-row { grid-template-columns: 1fr; }
-            .failure-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
-        }
-    </style>
+    <!-- Professional Animation Library (GSAP) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="loading">
 
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+
+    <!-- Background Layers -->
     <div class="ambient-glow glow-amber"></div>
     <div class="ambient-glow glow-red"></div>
+    <div id="grain"></div>
 
     <nav id="main-nav">
         <div class="container nav-content">
@@ -707,565 +40,467 @@
                 <a href="#team" class="nav-link">Team</a>
                 <a href="#status" class="nav-link">Status</a>
             </div>
+            <div class="nav-contact">
+                <a href="mailto:nazalrahman14@gmail.com" class="btn-minimal mono">GET IN TOUCH</a>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="hero">
-        <canvas id="hero-canvas"></canvas>
-        <div class="container hero-content">
-            <div class="hero-panel fade-up">
-                <span class="mono hero-tag">KERALA, INDIA · ACTIVE R&D PROJECT · 2022 — PRESENT</span>
-                <h1 class="hero-title">WHEN YOU CAN'T<br>SEE AROUND<br>THE BEND</h1>
-                <p class="hero-subtitle">"A smart signal system that gives drivers the one thing a hairpin bend never could — a warning."</p>
-                <p class="hero-body">
-                    Every year, thousands of accidents happen on India's mountain hairpin bends because drivers cannot see what is coming from the other side. 
-                    This is the story of two students from Pattambi, Palakkad who spent three years building a system to change that.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#problem" class="btn btn-primary">Read Our Story ↓</a>
-                    <a href="#architecture" class="btn btn-outline">View Architecture →</a>
-                </div>
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-diagram-container">
+                <!-- User provided image will go here -->
+                <img src="assets/system-diagram.png" alt="HBSS System Diagram" class="hero-bg-image">
+                
+                <!-- Animated Hotspots synced with the diagram -->
+                <div class="hotspot sensor-a" data-label="Ultrasonic Sensor A"></div>
+                <div class="hotspot sensor-b" data-label="Ultrasonic Sensor B"></div>
+                <div class="hotspot radar" data-label="RCWL-0516 Radar"></div>
+                <div class="hotspot signal-left" data-label="LED Signal Left"></div>
+                <div class="hotspot signal-right" data-label="LED Signal Right"></div>
+                
+                <div class="overlay-gradient"></div>
             </div>
-        </div>
-
-        <div class="hero-status-box fade-right">
-            <div class="mono status-label">SIGNAL STATUS</div>
-            <div class="signal-stack">
-                <div class="signal-circle red" id="status-red"></div>
-                <div class="signal-circle amber" id="status-amber"></div>
-                <div class="signal-circle green active" id="status-green"></div>
-            </div>
-        </div>
-
-        <div class="scroll-indicator">
-            <div class="scroll-line"></div>
-            <span class="mono scroll-text">SCROLL</span>
-        </div>
-    </section>
-
-    <!-- Section 1: The Problem -->
-    <section id="problem">
-        <div class="container">
-            <span class="mono section-tag">THE PROBLEM</span>
-            <div class="problem-grid">
-                <div class="fade-left">
-                    <h2 class="section-title">EVERY DAY, PEOPLE DIE ON BENDS THEY CANNOT SEE AROUND</h2>
-                    <p class="hero-subtitle" style="font-size: 18px;">
-                        The topography of the Western Ghats is as beautiful as it is deadly. In Kerala, roads like the Thamarassery Churam are the lifeblood of commerce, yet they are carved into steep mountainsides with blind U-turns that offer zero visibility.
-                    </p>
-                </div>
-                <div class="fade-right">
-                    <svg class="danger-svg" viewBox="0 0 400 400">
-                        <path d="M 50 100 L 300 100 Q 350 100 350 150 L 350 250 Q 350 300 300 300 L 50 300" fill="none" stroke="#1a1a2e" stroke-width="40"/>
-                        <circle cx="330" cy="200" r="15" fill="#FF1A1A" opacity="0.6">
-                            <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite" />
-                        </circle>
-                        <text x="310" y="205" fill="#FF1A1A" font-family="Rajdhani" font-size="12" font-weight="700">DANGER ZONE</text>
-                        <line x1="200" y1="100" x2="200" y2="300" stroke="rgba(255,255,255,0.1)" stroke-dasharray="5,5" />
-                        <text x="180" y="200" fill="var(--text-tertiary)" font-family="Share Tech Mono" font-size="10" transform="rotate(-90 180,200)">BLIND ZONE</text>
-                    </svg>
-                </div>
-            </div>
-
-            <div class="stats-row">
-                <div class="glass-card stat-card fade-up">
-                    <span class="stat-number" data-target="1350000">0</span>
-                    <span class="stat-label">Road traffic deaths per year globally (WHO)</span>
-                </div>
-                <div class="glass-card stat-card fade-up" style="border-color: var(--border-glow);">
-                    <span class="stat-number">ZERO</span>
-                    <span class="stat-label">Affordable warning systems for rural ghat bends</span>
-                </div>
-                <div class="glass-card stat-card fade-up">
-                    <span class="stat-number" data-target="0.5">0</span>
-                    <span class="stat-label">Average reaction time before impact at a hairpin bend</span>
-                </div>
-            </div>
-
-            <div class="narrative-text fade-up">
-                "Picture this: It is 6am. Monsoon season. A motorcyclist leaves home for work, taking the mountain road he has taken a thousand times. The road is wet. Visibility is poor. He approaches the hairpin bend on Thamarassery Churam. 
-                Around the bend, a fully loaded bus is making the turn. The bus driver cannot see him. He cannot see the bus. There is no warning. No signal. No alert. By the time either of them sees the other, there is less than half a second to react."
-            </div>
-
-            <div class="failure-grid">
-                <div class="glass-card fade-left">
-                    <h3 class="mono" style="color: var(--signal-amber); margin-bottom: 15px;">TRAFFIC MIRRORS</h3>
-                    <p class="stat-label">Only work in clear weather. Require regular cleaning and maintenance. Limited effective range. Zero warning capability.</p>
-                </div>
-                <div class="glass-card fade-right">
-                    <h3 class="mono" style="color: var(--signal-amber); margin-bottom: 15px;">ROAD SIGNS</h3>
-                    <p class="stat-label">Passive — they warn about the type of road, not about specific vehicles. Drivers habituate and stop noticing them.</p>
-                </div>
-                <div class="glass-card fade-left">
-                    <h3 class="mono" style="color: var(--signal-amber); margin-bottom: 15px;">SPEED BUMPS</h3>
-                    <p class="stat-label">Reduce speed but provide no information about oncoming vehicles. A slow collision is still a collision.</p>
-                </div>
-                <div class="glass-card fade-right">
-                    <h3 class="mono" style="color: var(--signal-amber); margin-bottom: 15px;">SMART HIGHWAY</h3>
-                    <p class="stat-label">Cost crores per kilometer. Designed for highways with power infrastructure. Cannot be deployed on rural ghat roads.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 2: Origin (2022) -->
-    <section id="origin">
-        <div class="watermark">2022</div>
-        <div class="container">
-            <span class="mono section-tag">THE ORIGIN</span>
-            <div class="timeline-content">
-                <div class="fade-left">
-                    <h2 class="section-title">THE SIMPLE QUESTION</h2>
-                    <p style="font-size: 19px; color: var(--text-secondary); margin-bottom: 30px;">
-                        It started with a question that felt almost too simple. Nazal Rahman C.T. was 14 years old, studying in a school in Pattambi. He had been thinking about the hairpin bends on the mountain roads he knew. 
-                    </p>
-                    <p style="font-size: 19px; color: var(--text-secondary);">
-                        With no budget, no mentor, and no engineering background, he built the first prototype. Not with microcontrollers. Not with code. Just batteries, infrared sensors, and pure logical circuit connections.
-                    </p>
-                </div>
-                <div class="fade-right">
-                    <div class="glass-card" style="border-left: 4px solid var(--signal-amber);">
-                        <h3 class="mono" style="color: var(--signal-amber); margin-bottom: 20px;">THE IR FLAW</h3>
-                        <p class="hero-body" style="margin-bottom: 0;">"The infrared sensor failed with darker coloured vehicles. Black cars absorbed the light instead of reflecting it. The sensor received nothing. The signal stayed green."</p>
+            
+            <div class="container hero-content">
+                <div class="hero-panel">
+                    <span class="mono hero-tag animate-in">KERALA, INDIA · ACTIVE R&D PROJECT · 2022 — PRESENT</span>
+                    <h1 class="hero-title animate-in">
+                        <span class="line">SMART HAIRPIN BEND</span>
+                        <span class="line">SAFETY SYSTEM</span>
+                    </h1>
+                    <p class="hero-subtitle animate-in">A distributed intelligent network designed to eliminate blind-bend collisions on India's ghat roads.</p>
+                    <div class="hero-buttons animate-in">
+                        <a href="#problem" class="btn btn-primary">The Innovation Story ↓</a>
+                        <a href="#status" class="btn btn-outline">Live Dashboard →</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Section 3: Evolution (2023) -->
-    <section id="evolution">
-        <div class="watermark">2023</div>
-        <div class="container">
-            <span class="mono section-tag">THE EVOLUTION</span>
-            <div class="timeline-content">
-                <div class="fade-left">
-                    <div class="glass-card">
-                        <h3 class="mono" style="color: var(--signal-green);">ULTRASONIC SHIFT</h3>
-                        <p style="margin-top: 15px;">In 2023, Nazal rebuilt his invention from scratch. The solution to the IR problem was sound. Ultrasonic sensors reflect off any surface regardless of colour.</p>
-                    </div>
-                </div>
-                <div class="fade-right">
-                    <h2 class="section-title">SOUND OVER LIGHT</h2>
-                    <p style="font-size: 19px; color: var(--text-secondary); margin-bottom: 30px;">
-                        He introduced the <strong>3-second hold</strong>. After a vehicle is detected, the signal holds RED for three full seconds before returning to GREEN. Because a bus rear may still occupy the bend while its front has already exited.
-                    </p>
-                    <div class="glass-card" style="padding: 25px;">
-                        <h4 class="mono" style="color: var(--signal-green);">ACHIEVEMENTS</h4>
-                        <p class="mono" style="font-size: 14px; margin-top: 10px;">Sub-District: 2nd Place | District: A Grade</p>
-                    </div>
-                </div>
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span class="mono scroll-text">SCROLL</span>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Section 4: Advanced (2025) -->
-    <section id="advanced">
-        <div class="container">
-            <span class="mono section-tag">THE ADVANCED SYSTEM</span>
-            <div class="badge-row fade-up">
-                <div class="badge">🏆 School — 1st Place</div>
-                <div class="badge">🥈 Sub-District — 2nd Place</div>
-                <div class="badge">🥉 District — 3rd Place, A Grade</div>
-            </div>
-            <h2 class="section-title">ADAPTIVE INTELLIGENCE</h2>
-            <p style="font-size: 19px; color: var(--text-secondary); margin-bottom: 40px; max-width: 800px;">
-                Three years after the first prototype, the system is no longer just a sensor and a light. It is a distributed network of four microcontrollers that adapt to the environment.
-            </p>
-
-            <div class="mode-grid">
-                <div class="glass-card mode-card fade-up active" id="mode-0">
-                    <h3 class="mono"><span class="mode-indicator" style="background: var(--signal-green);"></span>MODE 0</h3>
-                    <p class="mono" style="font-size: 11px; margin-bottom: 15px;">DAY + GOOD WEATHER</p>
-                    <p class="stat-label">Master: Ultrasonic. Primary detection active. System runs on standard threshold logic.</p>
-                </div>
-                <div class="glass-card mode-card fade-up" id="mode-1">
-                    <h3 class="mono"><span class="mode-indicator" style="background: var(--signal-amber);"></span>MODE 1</h3>
-                    <p class="mono" style="font-size: 11px; margin-bottom: 15px;">DAY + BAD WEATHER</p>
-                    <p class="stat-label">Logic: AND (Ultrasonic + Radar). Reduces false triggers caused by rain noise.</p>
-                </div>
-                <div class="glass-card mode-card fade-up" id="mode-2">
-                    <h3 class="mono"><span class="mode-indicator" style="background: var(--signal-red);"></span>MODE 2</h3>
-                    <p class="mono" style="font-size: 11px; margin-bottom: 15px;">NIGHT + ANY WEATHER</p>
-                    <p class="stat-label">Master: Radar. Ultrasonic stands down to avoid night-time atmospheric acoustic drift.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 5: Architecture -->
-    <section id="architecture">
-        <div class="container">
-            <span class="mono section-tag">SYSTEM ARCHITECTURE</span>
-            <div class="arch-grid">
-                <div class="fade-left">
-                    <div class="arch-diagram">
-                        <pre class="mono" style="font-size: 12px; line-height: 1.2; color: var(--text-accent);">
-┌─────────────────────────────────────────────────────────┐
-│                    SHARED I2C BUS                        │
-│              SDA (A4) ←————————→ SCL (A5)               │
-└──────────────┬─────────────┬─────────────┬──────────────┘
-               │             │             │
-    ┌──────────▼──┐  ┌───────▼──┐  ┌──────▼──────┐
-    │  ARDUINO A  │  │ARDUINO B │  │  ARDUINO C  │
-    │   MASTER    │  │SLAVE 0x09│  │  SLAVE 0x08 │
-    │             │  │          │  │             │
-    │ HC-SR04 ×2  │  │RCWL-0516 │  │ LED ×6      │
-    └─────────────┘  └──────────┘  └──────┬──────┘
-                                          │ Serial
-                                   ┌──────▼──────┐
-                                   │  ESP8266    │
-                                   └─────────────┘
-                        </pre>
+        <!-- Section 1: The Problem -->
+        <section id="problem">
+            <div class="container">
+                <span class="mono section-tag">THE PROBLEM</span>
+                <div class="split-layout">
+                    <div class="text-col">
+                        <h2 class="section-title">EVERY DAY, PEOPLE DIE ON BENDS THEY CANNOT SEE AROUND</h2>
+                        <div class="narrative-text">
+                            "Picture this: It is 6am. Monsoon season. A motorcyclist leaves home for work, taking the mountain road he has taken a thousand times. The road is wet. Visibility is poor. He approaches the hairpin bend on Thamarassery Churam. 
+                            Around the bend, a fully loaded bus is making the turn. The bus driver cannot see him. He cannot see the bus. There is no warning. No signal. No alert."
+                        </div>
+                    </div>
+                    <div class="visual-col">
+                        <div class="danger-diagram-wrapper">
+                            <svg class="danger-diagram" viewBox="0 0 400 400">
+                                <path class="road-path" d="M 50 100 L 300 100 Q 350 100 350 150 L 350 250 Q 350 300 300 300 L 50 300" />
+                                <circle class="collision-pulse" cx="330" cy="200" r="20" />
+                                <text x="310" y="205" class="danger-label mono">DANGER ZONE</text>
+                            </svg>
+                        </div>
                     </div>
                 </div>
-                <div class="fade-right">
-                    <h2 class="section-title">THE BRAIN</h2>
-                    <div class="glass-card controller-card">
-                        <h4 class="mono" style="color: var(--signal-amber);">ARDUINO A: MASTER</h4>
-                        <p class="stat-label">Manages Side A/B Ultrasonic sensors. Queries weather mode every 2s.</p>
+
+                <div class="stats-row">
+                    <div class="stat-card glass-panel" data-stat="1350000">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Global annual road deaths (WHO)</span>
                     </div>
-                    <div class="glass-card controller-card">
-                        <h4 class="mono" style="color: var(--signal-amber);">ARDUINO B: ENV BRAIN</h4>
-                        <p class="stat-label">Monitors Rain, Temp, Humidity, and Light levels.</p>
+                    <div class="stat-card glass-panel highlight" data-stat="100">
+                        <span class="stat-number">0</span><span class="unit">%</span>
+                        <span class="stat-label">Blind Bend Risk Elimination Goal</span>
                     </div>
-                    <div class="glass-card controller-card">
-                        <h4 class="mono" style="color: var(--signal-amber);">ARDUINO C: SIGNALS</h4>
-                        <p class="stat-label">Drives 6-LED signal array and manages safety timers.</p>
+                    <div class="stat-card glass-panel" data-stat="0.5">
+                        <span class="stat-number">0</span><span class="unit">s</span>
+                        <span class="stat-label">Critical Reaction Window</span>
+                    </div>
+                </div>
+
+                <div class="failure-solutions">
+                    <div class="solution-grid">
+                        <div class="sol-card glass-panel">
+                            <h4 class="mono">TRAFFIC MIRRORS</h4>
+                            <p>Fail in fog and rain. Require constant cleaning. Zero warning capability.</p>
+                        </div>
+                        <div class="sol-card glass-panel">
+                            <h4 class="mono">ROAD SIGNS</h4>
+                            <p>Passive warnings that drivers become habituated to. No dynamic response.</p>
+                        </div>
+                        <div class="sol-card glass-panel">
+                            <h4 class="mono">SPEED BUMPS</h4>
+                            <p>Reduce speed but offer no information about oncoming threats.</p>
+                        </div>
+                        <div class="sol-card glass-panel">
+                            <h4 class="mono">SMART HIGHWAYS</h4>
+                            <p>Prohibitively expensive for rural mountain roads. Require grid power.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Section 8: Use Cases -->
-    <section id="use-cases">
-        <div class="container">
-            <span class="mono section-tag">USE CASES</span>
-            <h2 class="section-title">WHERE IT MATTERS MOST</h2>
-            <div class="usecase-grid">
-                <div class="usecase-card fade-up">
-                    <div class="usecase-img" style="background-image: url('https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600')"></div>
-                    <div class="usecase-content">
-                        <h4 class="mono">KERALA WESTERN GHATS</h4>
-                        <p class="stat-label">Thamarassery Churam, Wayanad Ghat. Risk: Monsoon + heavy bus traffic. Urgency: CRITICAL</p>
+        <!-- Section 2: Origin -->
+        <section id="origin" class="timeline-section">
+            <div class="watermark mono">2022</div>
+            <div class="container">
+                <span class="mono section-tag">THE ORIGIN</span>
+                <div class="split-layout">
+                    <div class="text-col">
+                        <h2 class="section-title">THE SIMPLE QUESTION</h2>
+                        <p class="story-p">Nazal Rahman C.T. was 14 years old when he built the first prototype. No microcontrollers. No code. Just batteries, IR sensors, and pure logic. But he found the <strong>fatal flaw</strong>: black vehicles absorbed infrared light. The system was blind to the most dangerous heavy vehicles.</p>
                     </div>
-                </div>
-                <div class="usecase-card fade-up">
-                    <div class="usecase-img" style="background-image: url('https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=600')"></div>
-                    <div class="usecase-content">
-                        <h4 class="mono">HIMACHAL HIGHWAYS</h4>
-                        <p class="stat-label">Manali-Leh, Rohtang Pass. Risk: Military traffic + extreme weather. Urgency: HIGH</p>
-                    </div>
-                </div>
-                <div class="usecase-card fade-up">
-                    <div class="usecase-img" style="background-image: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600')"></div>
-                    <div class="usecase-content">
-                        <h4 class="mono">NILGIRIS GHATS</h4>
-                        <p class="stat-label">Ooty mountain roads. Risk: Heavy tourist season traffic. Urgency: HIGH</p>
+                    <div class="visual-col">
+                        <div class="lesson-card warning">
+                            <h4 class="mono">THE LESSON</h4>
+                            <p>"Real-world testing reveals what theory never shows. A safety system that can't see a black bus is a system that fails."</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Section 9: How AI Was Involved -->
-    <section id="ai-involvement">
-        <div class="container">
-            <span class="mono section-tag">HOW AI WAS INVOLVED</span>
-            <div class="problem-grid">
-                <div class="fade-left">
-                    <h3 class="mono" style="color: var(--signal-amber); font-size: 24px;">THE IDEA WAS ALWAYS HUMAN</h3>
-                    <p style="font-size: 19px; color: var(--text-secondary); margin-top: 20px;">
-                        The problem was seen by human eyes on real roads. The question was asked by a curious 14-year-old mind. The first prototype was built with human hands and human logic, with no code, no computer, no AI.
-                    </p>
-                    <p style="font-size: 19px; color: var(--text-secondary); margin-top: 20px;">
-                        The decisions — switching sensors, adding the 3-second hold, designing the distributed architecture — were made by Nazal Rahman C.T. based on his own research and engineering judgment.
-                    </p>
-                </div>
-                <div class="fade-right">
-                    <div class="glass-card">
-                        <h3 class="mono" style="color: var(--signal-green);">WHERE AI HELPED</h3>
-                        <ul class="mono" style="font-size: 14px; margin-top: 20px; list-style: none;">
-                            <li style="margin-bottom: 10px;">• Researching verified accident statistics</li>
-                            <li style="margin-bottom: 10px;">• Converting notes into documentation</li>
-                            <li style="margin-bottom: 10px;">• Translating logic into Arduino code</li>
-                            <li style="margin-bottom: 10px;">• Identifying power system issues</li>
-                        </ul>
+        <!-- Section 3: Evolution -->
+        <section id="evolution" class="timeline-section">
+            <div class="watermark mono">2023</div>
+            <div class="container">
+                <span class="mono section-tag">THE EVOLUTION</span>
+                <div class="split-layout">
+                    <div class="visual-col">
+                        <div class="model-frame">
+                            <div class="frame-content mono">150x150cm MODEL</div>
+                        </div>
+                    </div>
+                    <div class="text-col">
+                        <h2 class="section-title">SOUND OVER LIGHT</h2>
+                        <p class="story-p">In 10th standard, Nazal switched to ultrasonic sensors. Sound doesn't care about vehicle color. He introduced the <strong>3-second hold</strong>—a critical software decision to account for vehicle length in the curve.</p>
+                        <div class="achievement-pill mono">SUB-DISTRICT 2nd | DISTRICT A GRADE</div>
                     </div>
                 </div>
             </div>
-            <p class="mono" style="text-align: center; margin-top: 60px; font-size: 20px; font-style: italic;">"AI is a power tool. The engineer who picks it up still has to know what to build."</p>
-        </div>
-    </section>
+        </section>
 
-    <!-- Section 10: Real World Implementation -->
-    <section id="roadmap">
-        <div class="container">
-            <span class="mono section-tag">IMPLEMENTATION ROADMAP</span>
-            <h2 class="section-title">FROM PROTOTYPE TO PILOT</h2>
-            <div class="failure-grid">
-                <div class="glass-card fade-up">
-                    <h3 class="mono" style="color: var(--signal-green);">PHASE 1: VALIDATED</h3>
-                    <p class="stat-label" style="margin-top: 10px;">Full code tested and documented. Innovation registered with NIF India. Outreach to IIT Palakkad initiated.</p>
+        <!-- Section 4: Advanced System -->
+        <section id="advanced">
+            <div class="container">
+                <span class="mono section-tag">2025: THE ADVANCED SYSTEM</span>
+                <h2 class="section-title">ADAPTIVE MULTI-SENSOR FUSION</h2>
+                
+                <div class="mode-switcher">
+                    <div class="mode-cards">
+                        <div class="mode-item glass-panel active" data-mode="0">
+                            <div class="mode-header">
+                                <span class="mode-dot green"></span>
+                                <span class="mono">DAY + GOOD</span>
+                            </div>
+                            <p>Ultrasonic master. Standard detection logic active.</p>
+                        </div>
+                        <div class="mode-item glass-panel" data-mode="1">
+                            <div class="mode-header">
+                                <span class="mode-dot amber"></span>
+                                <span class="mono">DAY + BAD</span>
+                            </div>
+                            <p>Ultrasonic + Radar fusion. Reduces false rain triggers.</p>
+                        </div>
+                        <div class="mode-item glass-panel" data-mode="2">
+                            <div class="mode-header">
+                                <span class="mode-dot red"></span>
+                                <span class="mono">NIGHT</span>
+                            </div>
+                            <p>Radar master. Ignores acoustic thermal drift.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="glass-card fade-up">
-                    <h3 class="mono" style="color: var(--signal-amber);">PHASE 2: FIELD-READY</h3>
-                    <p class="stat-label" style="margin-top: 10px;">PCB design replacing breadboard. IP65 weatherproof enclosure. Solar panel integration.</p>
-                </div>
-                <div class="glass-card fade-up">
-                    <h3 class="mono" style="color: var(--text-tertiary);">PHASE 3: PILOT</h3>
-                    <p class="stat-label" style="margin-top: 10px;">Single hairpin bend pilot with road authority permission. 6-month monitoring and study.</p>
-                </div>
-                <div class="glass-card fade-up">
-                    <h3 class="mono" style="color: var(--text-tertiary);">PHASE 4: SCALE</h3>
-                    <p class="stat-label" style="margin-top: 10px;">Target cost: ₹8,000–10,000 per bend. Priority deployment on Kerala PWD priority bends.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Section 11: Is This Needed Today? -->
-    <section id="urgency">
-        <div class="container" style="text-align: center;">
-            <h2 class="section-title fade-up" style="max-width: 100%; color: var(--signal-red);">THE ROAD IS STILL DANGEROUS. RIGHT NOW.</h2>
-            <p class="hero-subtitle fade-up" style="max-width: 800px; margin: 40px auto;">
-                "Not in ten years. Not after more research. Today. This morning, on the hairpin bends of Wayanad and a hundred other ghat sections, vehicles are crossing blind curves with no warning."
-            </p>
-            <div class="stats-row" style="margin-top: 60px;">
-                <div class="glass-card fade-up">
-                    <h4 class="mono">FOR RESEARCHERS</h4>
-                    <p class="stat-label" style="margin-top: 15px;">Seeking mentorship and lab access.</p>
-                    <a href="mailto:nazalrahman14@gmail.com" class="btn btn-outline" style="margin-top: 20px; padding: 10px 20px;">Contact</a>
-                </div>
-                <div class="glass-card fade-up">
-                    <h4 class="mono">FOR AUTHORITIES</h4>
-                    <p class="stat-label" style="margin-top: 15px;">Seeking a pilot hairpin bend.</p>
-                    <a href="mailto:nazalrahman14@gmail.com" class="btn btn-outline" style="margin-top: 20px; padding: 10px 20px;">Reach Out</a>
-                </div>
-                <div class="glass-card fade-up">
-                    <h4 class="mono">FOR INVESTORS</h4>
-                    <p class="stat-label" style="margin-top: 15px;">Seeking funding for field units.</p>
-                    <a href="mailto:nazalrahman14@gmail.com" class="btn btn-outline" style="margin-top: 20px; padding: 10px 20px;">Get In Touch</a>
+                <div class="signal-logic-showcase">
+                    <div class="signal-demo">
+                        <div class="big-signal green active">
+                            <div class="inner"></div>
+                        </div>
+                        <div class="big-signal red">
+                            <div class="inner"></div>
+                        </div>
+                        <div class="big-signal orange">
+                            <div class="inner"></div>
+                        </div>
+                    </div>
+                    <div class="logic-explanation glass-panel mono">
+                        <p>> ORANGE ALERT: Triggered after 15s continuous detection.</p>
+                        <p>> Action: SIM800L auto-calls authorities + GPS coordinates SMS.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Section 12: Status Dashboard -->
-    <section id="status">
-        <div class="container">
-            <span class="mono section-tag">PROJECT STATUS DASHBOARD</span>
-            <div class="terminal-box fade-up">
-                <div class="terminal-header mono">
-                    <span>> SYSTEM STATUS — HBSS</span>
-                    <span>LAST UPDATED: 2025</span>
-                </div>
-                <div class="terminal-body mono">
-                    <div class="terminal-line"><span class="status-dot dot-amber"></span> Innovation Stage .............. R&D</div>
-                    <div class="terminal-line"><span class="status-dot dot-green"></span> System Architecture ........... COMPLETE</div>
-                    <div class="terminal-line"><span class="status-dot dot-green"></span> Code (All 4 controllers) ...... WRITTEN</div>
-                    <div class="terminal-line"><span class="status-dot dot-red"></span> Hardware Build ................ PENDING PROCUREMENT</div>
-                    <div class="terminal-line"><span class="status-dot dot-amber"></span> NIF Registration .............. PENDING</div>
-                    <br>
-                    <div class="terminal-line">> This project is actively maintained by its original innovators.</div>
-                    <div class="terminal-line">> <span id="typing-cursor">_</span></div>
+        <!-- Section 6: Component Timeline -->
+        <section id="components">
+            <div class="container">
+                <span class="mono section-tag">THE HARDWARE JOURNEY</span>
+                <h2 class="section-title">COMPONENTS OF SAFETY</h2>
+                <div class="failure-solutions">
+                    <div class="solution-grid">
+                        <div class="sol-card glass-panel">
+                            <h4 class="mono" style="color: var(--signal-amber);">HC-SR04 ULTRASONIC</h4>
+                            <p class="mono" style="font-size: 11px;">REPLACED IR IN 2023</p>
+                            <p>The eyes of the system. Chosen for its ability to detect vehicles of any color, including deep black absorbers.</p>
+                        </div>
+                        <div class="sol-card glass-panel">
+                            <h4 class="mono" style="color: var(--signal-amber);">RCWL-0516 RADAR</h4>
+                            <p class="mono" style="font-size: 11px;">ADDED IN 2025</p>
+                            <p>Provides a secondary confirmation layer. Penetrates fog and heavy rain where acoustics might fail.</p>
+                        </div>
+                        <div class="sol-card glass-panel">
+                            <h4 class="mono" style="color: var(--signal-amber);">SIM800L GSM</h4>
+                            <p class="mono" style="font-size: 11px;">EMERGENCY MASTER</p>
+                            <p>The system's voice. Automatically alerts authorities the moment an emergency threshold is met.</p>
+                        </div>
+                        <div class="sol-card glass-panel">
+                            <h4 class="mono" style="color: var(--signal-amber);">DHT11 & RAIN SNS</h4>
+                            <p class="mono" style="font-size: 11px;">ENV SENSORS</p>
+                            <p>Provides the environmental data required for the system to switch between detection modes.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Section 13: Team -->
-    <section id="team">
-        <div class="container">
-            <span class="mono section-tag">THE TEAM</span>
-            <div class="team-grid">
-                <div class="glass-card profile-card fade-left">
-                    <span class="mono" style="color: var(--signal-amber); font-size: 12px;">LEAD INNOVATOR</span>
-                    <h3 style="font-size: 32px; margin: 10px 0;">NAZAL RAHMAN C.T.</h3>
-                    <p class="stat-label">Pattambi, Palakkad | Started age 14</p>
-                    <p style="margin-top: 20px;">
-                        Identified the problem independently. Designed all three generations of the system. Led sensor selection, detection logic, and coding.
-                    </p>
-                </div>
-                <div class="glass-card profile-card fade-right">
-                    <span class="mono" style="color: var(--signal-amber); font-size: 12px;">CO-INNOVATOR</span>
-                    <h3 style="font-size: 32px; margin: 10px 0;">ASLAH JINAN P.T.</h3>
-                    <p class="stat-label">Pattambi, Palakkad | Joined 2023</p>
-                    <p style="margin-top: 20px;">
-                        Co-developed the 2023 and 2025 prototypes. Contributed to physical model construction and testing.
-                    </p>
+        <!-- Section 7: Problems and Solutions -->
+        <section id="logic-evolution">
+            <div class="container">
+                <span class="mono section-tag">ENGINEERING CHALLENGES</span>
+                <div class="split-layout">
+                    <div class="text-col">
+                        <h2 class="section-title">SOLVING FOR THE REAL WORLD</h2>
+                        <div class="glass-panel" style="margin-bottom: 20px;">
+                            <h4 class="mono" style="color: var(--signal-red);">THE "GHOST" PROBLEM</h4>
+                            <p>Early versions triggered on rain and wind. Solution: Microwave Radar confirmation pulse filtering.</p>
+                        </div>
+                        <div class="glass-panel">
+                            <h4 class="mono" style="color: var(--signal-green);">THE "TAIL" PROBLEM</h4>
+                            <p>Signals turned green too fast for long buses. Solution: Software-based 3-second hold logic.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div style="text-align: center; margin-top: 60px;">
-                <a href="mailto:nazalrahman14@gmail.com" class="btn btn-primary">Get In Touch</a>
+        </section>
+
+        <!-- Section 8: Use Cases -->
+        <section id="use-cases">
+            <div class="container">
+                <span class="mono section-tag">FIELD DEPLOYMENT TARGETS</span>
+                <h2 class="section-title">BEYOND THE LAB</h2>
+                <div class="stats-row">
+                    <div class="stat-card glass-panel">
+                        <h4 class="mono">WAYANAD GHAT</h4>
+                        <p class="stat-label">Kerala, India. Priority 1 Deployment.</p>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <h4 class="mono">OOTY MOUNTAIN</h4>
+                        <p class="stat-label">Tamil Nadu. High Tourist Volume Risk.</p>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <h4 class="mono">MANALI PASS</h4>
+                        <p class="stat-label">Himachal Pradesh. Military Supply Route.</p>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Section 9: AI Involvement -->
+        <section id="ai-story">
+            <div class="container">
+                <span class="mono section-tag">THE ROLE OF AI</span>
+                <div class="split-layout">
+                    <div class="text-col">
+                        <h2 class="section-title">HUMAN IDEA, AI EMPOWERED</h2>
+                        <p class="story-p">This project was born from human observation. AI didn't find the problem—Nazal did. AI helped bridge the gap between a 14-year-old's vision and professional engineering execution, helping with code optimization and data research.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 10: Roadmap -->
+        <section id="roadmap">
+            <div class="container">
+                <span class="mono section-tag">THE FUTURE</span>
+                <h2 class="section-title">ROADMAP TO SAFETY</h2>
+                <div class="mode-switcher" style="margin-top: 40px;">
+                    <div class="mode-cards">
+                        <div class="mode-item glass-panel">
+                            <span class="mono">PHASE 1</span>
+                            <p>Full Field Pilot on Thamarassery Churam.</p>
+                        </div>
+                        <div class="mode-item glass-panel">
+                            <span class="mono">PHASE 2</span>
+                            <p>Integration with Smart City Traffic Hubs.</p>
+                        </div>
+                        <div class="mode-item glass-panel">
+                            <span class="mono">PHASE 3</span>
+                            <p>National Scale Deployment for Ghat Roads.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Architecture -->
+        <section id="architecture">
+            <div class="container">
+                <span class="mono section-tag">BRAIN OF THE SYSTEM</span>
+                <div class="split-layout">
+                    <div class="text-col">
+                        <h2 class="section-title">DISTRIBUTED PARALLEL PROCESSING</h2>
+                <div class="arch-cards">
+                            <div class="arch-card glass-panel" data-node="A">
+                                <h4 class="mono" style="color: var(--signal-amber);">ARDUINO A: SENSOR MASTER (I2C 0x07)</h4>
+                                <ul class="mono" style="font-size: 11px; margin-top: 10px; list-style: none; color: var(--text-secondary);">
+                                    <li>• HC-SR04 x2: Primary detection (Side A & B)</li>
+                                    <li>• Logic: Threshold 400cm, reads every 200ms</li>
+                                    <li>• I2C Role: Master (orchestrates B & C)</li>
+                                </ul>
+                            </div>
+                            <div class="arch-card glass-panel" data-node="B">
+                                <h4 class="mono" style="color: var(--signal-amber);">ARDUINO B: WEATHER BRAIN (I2C 0x09)</h4>
+                                <ul class="mono" style="font-size: 11px; margin-top: 10px; list-style: none; color: var(--text-secondary);">
+                                    <li>• RCWL-0516: Microwave Radar confirmation filter</li>
+                                    <li>• DHT11 & Rain Sensor: Fog, Rain, Temp detection</li>
+                                    <li>• LDR: Day/Night mode switching</li>
+                                </ul>
+                            </div>
+                            <div class="arch-card glass-panel" data-node="C">
+                                <h4 class="mono" style="color: var(--signal-amber);">ARDUINO C: SIGNAL CONTROLLER (I2C 0x08)</h4>
+                                <ul class="mono" style="font-size: 11px; margin-top: 10px; list-style: none; color: var(--text-secondary);">
+                                    <li>• 6 LEDs: R/G/O control for both sides</li>
+                                    <li>• 3s Hold: Safety buffer for heavy vehicles</li>
+                                    <li>• 15s Orange: SOS Trigger logic via Serial</li>
+                                </ul>
+                            </div>
+                            <div class="arch-card glass-panel" data-node="ESP">
+                                <h4 class="mono" style="color: var(--signal-green);">ESP8266 + SIM800L: GSM SYSTEM</h4>
+                                <ul class="mono" style="font-size: 11px; margin-top: 10px; list-style: none; color: var(--text-secondary);">
+                                    <li>• NodeMCU: 80MHz dedicated GSM controller</li>
+                                    <li>• SIM800L: SOS Voice calls + SMS with location</li>
+                                    <li>• Power: Isolated 18650 Li-ion system (2A peak)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual-col">
+                        <div class="block-diagram-container">
+                            <!-- SVG Block Diagram -->
+                            <svg id="arch-svg" viewBox="0 0 500 400">
+                                <rect x="50" y="50" width="400" height="40" class="bus-line" />
+                                <text x="250" y="75" class="mono bus-text" text-anchor="middle">SHARED I2C BUS (SDA/SCL)</text>
+                                
+                                <g class="node" id="node-a">
+                                    <rect x="50" y="150" width="120" height="80" rx="4" />
+                                    <text x="110" y="195" class="mono" text-anchor="middle">ARDUINO A</text>
+                                </g>
+                                <g class="node" id="node-b">
+                                    <rect x="190" y="150" width="120" height="80" rx="4" />
+                                    <text x="250" y="195" class="mono" text-anchor="middle">ARDUINO B</text>
+                                </g>
+                                <g class="node" id="node-c">
+                                    <rect x="330" y="150" width="120" height="80" rx="4" />
+                                    <text x="390" y="195" class="mono" text-anchor="middle">ARDUINO C</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Terminal Dashboard -->
+        <section id="status">
+            <div class="container">
+                <div class="terminal-wrapper">
+                    <div class="terminal-header mono">
+                        <span class="control red"></span>
+                        <span class="control amber"></span>
+                        <span class="control green"></span>
+                        <span class="title">> HBSS_CORE_STATUS</span>
+                    </div>
+                    <div class="terminal-body mono" id="terminal-log">
+                        <div class="terminal-line"><span class="status-dot dot-amber"></span> Innovation Stage .............. IN RESEARCH & DEVELOPMENT</div>
+                        <div class="terminal-line"><span class="status-dot dot-amber"></span> System Architecture ........... UNDER R&D REVIEW</div>
+                        <div class="terminal-line"><span class="status-dot dot-amber"></span> Code (All 4 controllers) ...... R&D STAGE</div>
+                        <div class="terminal-line"><span class="status-dot dot-red"></span> Hardware Build ................ IN RESEARCH</div>
+                        <div class="terminal-line"><span class="status-dot dot-amber"></span> GSM Integration ............... R&D TESTING</div>
+                        <br>
+                        <div class="log-line">> [SYSTEM STATUS: EXPERIMENTAL]</div>
+                        <div class="log-line">> All components currently under active investigation.</div>
+                    </div>
+                </div>
+
+                <!-- Live Email Form -->
+                <div class="contact-form-wrapper glass-panel" style="margin-top: 60px;">
+                    <h3 class="mono" style="margin-bottom: 30px; color: var(--signal-amber);">SEND A DIRECT MESSAGE TO LEAD INNOVATOR</h3>
+                    <form id="email-form">
+                        <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <input type="text" name="user_name" placeholder="YOUR NAME" class="mono form-input" required>
+                            <input type="email" name="user_email" placeholder="YOUR EMAIL" class="mono form-input" required>
+                        </div>
+                        <textarea name="message" placeholder="DESCRIBE YOUR INTEREST (PILOT, MENTORSHIP, FUNDING)" class="mono form-input" style="height: 150px; margin-top: 20px;" required></textarea>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 20px; width: 100%;">SEND SECURE MESSAGE TO NAZAL RAHMAN</button>
+                    </form>
+                    <div id="form-status" class="mono" style="margin-top: 15px; font-size: 12px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Team -->
+        <section id="team">
+            <div class="container">
+                <div class="team-grid">
+                    <div class="team-card glass-panel profile">
+                        <span class="mono tag">LEAD INNOVATOR & DEVELOPER</span>
+                        <h3 class="name">NAZAL RAHMAN C.T.</h3>
+                        <p class="bio">Identified the problem independently at age 14. Designed all three generations of detection logic, MCU architecture, and power systems.</p>
+                        <div class="contact-details mono">
+                            <p>📞 +91 92078 42646</p>
+                            <p>✉️ <a href="mailto:nazalrahman14@gmail.com" class="accent-link">nazalrahman14@gmail.com</a></p>
+                            <p>📸 <a href="https://www.instagram.com/nazzalll___/" target="_blank" class="accent-link">@nazzalll___</a></p>
+                        </div>
+                    </div>
+                    <div class="team-card glass-panel profile">
+                        <span class="mono tag">CO-INNOVATOR</span>
+                        <h3 class="name">ASLAH JINAN P.T.</h3>
+                        <p class="bio">Co-developed the 2023 and 2025 iterations. Specialist in physical model construction and circuit assembly.</p>
+                        <div class="contact-details mono">
+                            <p>📞 +91 94464 35247</p>
+                            <p>✉️ <a href="mailto:aslahjinan@gmail.com" class="accent-link">aslahjinan@gmail.com</a></p>
+                            <p>📸 <a href="https://www.instagram.com/aslaheeey_/" target="_blank" class="accent-link">@aslaheeey_</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <div class="container">
-            <div class="team-grid" style="padding-bottom: 60px;">
-                <div>
-                    <h2 class="logo-text">HBSS</h2>
-                    <p class="stat-label" style="max-width: 300px; margin-top: 15px;">"Because the road shouldn't be a gamble."</p>
-                </div>
-                <div style="display: flex; justify-content: flex-end; gap: 40px;">
-                    <div class="mono">
-                        <p style="font-size: 12px; margin-bottom: 10px; color: var(--text-accent);">CONTACT</p>
-                        <p style="font-size: 14px;">nazalrahman14@gmail.com</p>
-                    </div>
-                </div>
+        <div class="container footer-content">
+            <div class="footer-left">
+                <h2 class="logo-text">HBSS</h2>
+                <p class="mono">© 2025 SMART HAIRPIN BEND SAFETEY SYSTEM.</p>
+                <p class="mono" style="font-size: 11px; margin-top: 5px; color: var(--text-tertiary);">ORIGINAL INNOVATION BY NAZAL RAHMAN & ASLAH JINAN.</p>
             </div>
-            <div style="border-top: 1px solid var(--border-dim); padding: 30px 0; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-tertiary);">
-                <p>© 2025 Nazal Rahman C.T. & Aslah Jinan P.T.</p>
-                <p>Web by Nazal Rahman C.T. with AI assistance</p>
+            <div class="footer-right mono">
+                <p>DEVELOPER: NAZAL RAHMAN C.T.</p>
+                <p>CONTACT: <a href="mailto:nazalrahman14@gmail.com" class="accent-link">nazalrahman14@gmail.com</a></p>
+                <div style="margin-top: 10px;">
+                    <a href="https://www.instagram.com/nazzalll___/" target="_blank" style="margin-right: 15px;">INSTAGRAM (NAZAL)</a>
+                    <a href="https://www.instagram.com/aslaheeey_/" target="_blank">INSTAGRAM (ASLAH)</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <script>
-        // --- Hero Simulation Logic ---
-        const canvas = document.getElementById('hero-canvas');
-        const ctx = canvas.getContext('2d');
-        let width, height;
-
-        const colors = {
-            bg: '#040406',
-            road: '#1a1a2e',
-            line: 'rgba(255, 200, 0, 0.3)',
-            car1: '#FF8C00',
-            car2: '#F0EEE8',
-            red: '#FF1A1A',
-            amber: '#FF8C00',
-            green: '#00FF88'
-        };
-
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Car {
-            constructor(color, type) {
-                this.color = color;
-                this.type = type;
-                this.reset();
-            }
-
-            reset() {
-                this.progress = 0;
-                this.speed = 0.0015;
-                this.x = 0;
-                this.y = 0;
-                this.angle = 0;
-                this.isStopped = false;
-            }
-
-            update(simulationState) {
-                if (this.isStopped) return;
-                this.progress += this.speed;
-                if (this.progress > 1) this.reset();
-
-                if (this.type === 1) {
-                    if (this.progress < 0.4) {
-                        this.x = width * (this.progress / 0.4);
-                        this.y = height * 0.3;
-                        this.angle = 0;
-                    } else if (this.progress < 0.7) {
-                        let p = (this.progress - 0.4) / 0.3;
-                        this.x = width * 0.7 + Math.sin(p * Math.PI) * 100;
-                        this.y = height * 0.3 + (1 - Math.cos(p * Math.PI)) * 100;
-                        this.angle = p * Math.PI;
-                    } else {
-                        this.x = width * 0.7 - (this.progress - 0.7) * 500;
-                        this.y = height * 0.3 + 200;
-                        this.angle = Math.PI;
-                    }
-                } else {
-                    this.x = width * 0.8;
-                    this.y = height - (this.progress * height);
-                    if (simulationState.signalRed && this.progress > 0.6 && this.progress < 0.65) {
-                        this.isStopped = true;
-                    }
-                }
-            }
-
-            draw() {
-                ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.angle);
-                ctx.fillStyle = this.color;
-                ctx.fillRect(-8, -4, 16, 8);
-                ctx.restore();
-            }
-        }
-
-        const car1 = new Car(colors.car1, 1);
-        const car2 = new Car(colors.car2, 2);
-        let simState = { signalRed: false };
-
-        function animate() {
-            ctx.fillStyle = colors.bg;
-            ctx.fillRect(0, 0, width, height);
-
-            if (car1.progress > 0.35 && car1.progress < 0.7) {
-                simState.signalRed = true;
-                document.getElementById('status-red').classList.add('active');
-                document.getElementById('status-green').classList.remove('active');
-            } else {
-                simState.signalRed = false;
-                document.getElementById('status-red').classList.remove('active');
-                document.getElementById('status-green').classList.add('active');
-                if (car2.isStopped) car2.isStopped = false;
-            }
-
-            car1.update(simState);
-            car2.update(simState);
-            car1.draw();
-            car2.draw();
-            requestAnimationFrame(animate);
-        }
-
-        animate();
-
-        // --- Intersection Observer ---
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('reveal');
-                    if (entry.target.classList.contains('stat-card')) {
-                        const num = entry.target.querySelector('.stat-number');
-                        const target = parseFloat(num.getAttribute('data-target'));
-                        if (target) animateValue(num, 0, target, 2000);
-                    }
-                }
-            });
-        }, { threshold: 0.15 });
-
-        document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in, .stat-card').forEach(el => observer.observe(el));
-
-        function animateValue(obj, start, end, duration) {
-            let startTimestamp = null;
-            const step = (timestamp) => {
-                if (!startTimestamp) startTimestamp = timestamp;
-                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                const current = progress * (end - start) + start;
-                obj.innerHTML = end % 1 === 0 ? Math.floor(current).toLocaleString() : current.toFixed(1);
-                if (progress < 1) window.requestAnimationFrame(step);
-            };
-            window.requestAnimationFrame(step);
-        }
-
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('main-nav');
-            if (window.scrollY > 100) nav.classList.add('scrolled');
-            else nav.classList.remove('scrolled');
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
